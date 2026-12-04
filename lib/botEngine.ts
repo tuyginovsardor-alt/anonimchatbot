@@ -19,7 +19,11 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
 };
 
 function getWebAppUrl(): string {
-  const raw = process.env.APP_URL || process.env.VERCEL_URL || '';
+  const raw =
+    process.env.APP_URL ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    '';
   if (!raw || raw === 'MY_APP_URL') return '';
   if (raw.startsWith('https://')) return raw.replace(/\/$/, '');
   if (raw.startsWith('http://')) return '';

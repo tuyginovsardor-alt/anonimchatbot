@@ -258,6 +258,32 @@ export function WebhookConsoleView() {
               Vercel deploy manzilini kiriting. Tizim avtomatik ravishda <span className="font-mono text-slate-200">/api/webhook</span> manzilini ulaydi va bot menyu tugmasini sozlaydi.
             </p>
 
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
+              <div className="min-w-0">
+                <div className="text-[11px] text-slate-500">Webhook Endpoint Manzili</div>
+                <div className="mt-0.5 truncate font-mono text-xs text-sky-400">
+                  {`${(baseUrl || 'https://anonimchatbot.vercel.app').replace(/\/$/, '')}/api/webhook`}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  copyText(
+                    'webhook_url',
+                    `${(baseUrl || 'https://anonimchatbot.vercel.app').replace(/\/$/, '')}/api/webhook`,
+                  )
+                }
+                aria-label="Webhook manzilini nusxalash"
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:bg-slate-800 shrink-0"
+              >
+                {copiedKey === 'webhook_url' ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </div>
+
             {!adminState.authenticated ? (
               <form onSubmit={handleAuth} className="mt-5 space-y-4 border-t border-slate-800 pt-5">
                 <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
