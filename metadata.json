@@ -1,0 +1,6 @@
+{
+  "name": "SirliChat — Anonim Telegram Bot & Mini App",
+  "description": "Telegram ilovasi ichida webhook orqali ishlaydigan anonim chat bot va Web App platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
